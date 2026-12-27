@@ -1,0 +1,7 @@
+# Add this block to %USERPROFILE%\.codex\config.toml
+# Replace both paths with the real paths on your PC.
+# Install dependencies first: py -m pip install -r mcp_server\requirements.txt
+
+[mcp_servers.roblox_blender]
+command = "C:\\Path\\To\\Python\\python.exe"
+args = ["C:\\Path\\To\\roblox-blender-skill-chatgpt\\mcp_server\\server.py"]
