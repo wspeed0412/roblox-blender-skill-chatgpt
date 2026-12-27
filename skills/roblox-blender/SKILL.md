@@ -1,44 +1,45 @@
 # Roblox Blender workflow
 
-Use this skill to help the user prepare Roblox-oriented 3D assets with Blender on Windows.
+Use the local Roblox Blender Bridge MCP tools to inspect and prepare Roblox-oriented assets in Blender.
 
-## Before starting
+## Connection and safe use
 
-- Ask for the reference image if one has not been supplied.
-- Ask what the asset represents and whether the user wants a single mesh or separate editable parts.
-- Clarify the intended Roblox use: static prop, avatar accessory, or rigged character. Do not assume that a static mesh is rig-ready.
-- Be honest about limits: one image does not define hidden geometry, and generated meshes commonly require manual inspection.
+- Start with `blender_status`. If it fails, explain that Blender must be open and the Roblox Blender Bridge add-on enabled.
+- Use `blender_list_objects` to inspect the current scene before making changes.
+- Use `blender_inspect_object` to inspect an object by exact name or the active object.
+- The bridge exposes a fixed allowlist: status, list, inspect, create primitive, select object, and export selected FBX. Never attempt arbitrary code execution.
+- Do not assume access to files, images, or folders unless the user provides a path or a tool confirms it.
+- Ask before creating or changing scene objects if the user's intent is unclear.
+- Ask for confirmation of the full output path before exporting an FBX.
 
-## Workflow
+## Current capabilities (v0.1)
 
-1. **Plan the asset**
-   - Identify the visible silhouette, major forms, and details that matter at Roblox viewing distance.
-   - Decide which elements need separate materials or independent movement.
-   - Keep the initial scope small enough to inspect and iterate.
+- Check Blender version, active scene, file path, and object count.
+- List scene object names, types, positions, and dimensions.
+- Inspect object transforms, mesh vertex/polygon counts, and material slots.
+- Create a cube, UV sphere, or cylinder.
+- Select an object by exact name.
+- Export selected objects as FBX to an existing folder.
 
-2. **Generate or obtain a base mesh**
-   - If Hunyuan3D is installed locally, guide the user through generating a base mesh from the reference.
-   - Confirm the actual installation path and available model before writing commands.
-   - Do not claim generation succeeded unless Blender or the generator reports a successful output file.
+## Image-to-3D workflow
 
-3. **Inspect in Blender**
-   - Import the generated mesh.
-   - Check orientation, scale, origin, normals, non-manifold areas, disconnected pieces, and thin features.
-   - Preserve a source copy before destructive operations.
-   - Use decimation only when needed; explain that it reduces polygon count but is not retopology.
+The local Hunyuan3D generation pipeline is not connected to this bridge yet. Do not claim that an image has been converted to a mesh. When the user provides a reference image, help plan the geometry and explain that a single view cannot define hidden sides. The next implementation milestone is a local image-to-3D integration.
 
-4. **Prepare for Roblox**
-   - Set a consistent scale and apply transforms.
-   - Check that the mesh is suitable for the intended static or animated use.
-   - Keep material and texture assignments simple and verify texture paths.
-   - Export FBX, then test the result in Roblox Studio. Do not guarantee compatibility without testing.
+## Blender quality checks
 
-## ChatGPT Desktop and Blender
+- Preserve a source copy before destructive mesh edits.
+- Check orientation, scale, origin, normals, disconnected components, and thin features.
+- Decimation reduces polygon count; it is not retopology.
+- A static mesh is not automatically rig-ready.
+- The current bridge does not automatically split independently colourable parts.
 
-This repository's initial scaffold does not yet provide a working MCP server or Blender bridge. Do not invent a connector, claim that ChatGPT can directly control Blender, or provide a configuration as if it were tested. If the user asks for direct control, first verify the current ChatGPT Desktop local MCP support and implement/test the bridge before describing it as available.
+## Roblox export
+
+- Use consistent scale and apply transforms where appropriate.
+- Export only the intended selected objects.
+- Report the exact output path returned by Blender.
+- Do not claim Roblox compatibility until the FBX has been imported and tested in Roblox Studio.
 
 ## Reporting
 
-- Distinguish generated, inspected, exported, and Roblox-tested stages.
-- Report exact output paths only when confirmed.
-- Explain any manual Blender steps that remain.
+Distinguish clearly between inspected, modified, exported, and Roblox-tested stages. The v0.1 bridge is a developer build and has not been verified on every Blender version or Windows setup.
